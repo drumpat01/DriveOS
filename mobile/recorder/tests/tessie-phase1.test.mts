@@ -10,7 +10,8 @@ const require = createRequire(import.meta.url);
 const configure = require('../app.config.js') as (input: { config: Record<string, unknown> }) => { extra: { features: { tessieEnabled: boolean } } };
 const app = JSON.parse(await readFile(new URL('../app.json', import.meta.url), 'utf8')) as { expo: Record<string, unknown> };
 const ID = 'a'.repeat(32), VEHICLE = 'b'.repeat(32);
-const start = '2026-09-22T18:00:00.000Z', end = '2026-09-22T18:30:00.000Z';
+const recentIso = (offsetMs: number) => new Date(Math.floor((Date.now() - offsetMs) / 1_000) * 1_000).toISOString();
+const start = recentIso(2 * 60 * 60_000), end = recentIso(90 * 60_000);
 
 test('only V3 variants enable Tessie; V2 production stays closed', () => {
   const prior = process.env.APP_VARIANT;
